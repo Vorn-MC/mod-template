@@ -36,4 +36,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "examplemod"
-include(":core", ":fabric", ":neoforge")
+include(":core", ":fabric", ":neoforge", ":forge")
