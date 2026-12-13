@@ -1,6 +1,6 @@
 # AGENTS.md — Vorn-MC/mod-template
 
-Minimal Fabric mod template for Vorn-MC, written in Kotlin with Kotlin DSL and a Gradle version catalog.
+Multiloader mod template for Vorn-MC, written in Kotlin with Kotlin DSL and a Gradle version catalog. It targets Fabric, Forge, NeoForge and Horizon.
 
 ## Organisation-wide instructions
 
@@ -17,16 +17,19 @@ This file only adds repository-specific details.
 
 | Path | Purpose |
 | --- | --- |
-| `src/main/kotlin/dev/vornmc/examplemod/` | Mod sources |
-| `src/main/resources/fabric.mod.json` | Mod metadata |
+| `core/` | Shared Kotlin code and unit tests |
+| `fabric/` | Fabric entrypoint and resources |
+| `neoforge/` | NeoForge entrypoint and resources |
+| `forge/` | Forge entrypoint and resources |
+| `horizon/` | Rust port scaffold |
 | `gradle/libs.versions.toml` | Dependency and plugin versions |
 | `.github/workflows/build.yml` | Build and metadata lint callers |
 
 ## Build and check
 
 ```bash
-./gradlew build
-./gradlew test
+./gradlew :core:test :fabric:build :neoforge:build :forge:build
+cargo test --manifest-path horizon/Cargo.toml
 ```
 
 ## Rules

@@ -10,15 +10,16 @@ permissions:
   contents: read
 
 jobs:
-  build:
-    uses: Vorn-MC/.github/.github/workflows/reusable-build-fabric.yml@main
+  gradle:
+    uses: Vorn-MC/.github/.github/workflows/reusable-build-multiloader.yml@main
     with:
       java-version: "25"
+      tasks: '[":core:test", ":fabric:build"]'
       artifact-name: examplemod
-      artifact-path: build/libs/*.jar
+      artifact-path: "**/build/libs/*.jar"
 
   lint:
     uses: Vorn-MC/.github/.github/workflows/reusable-metadata-lint.yml@main
     with:
       mod-id: examplemod
-      package-root: src/main/kotlin/dev/vornmc/examplemod
+      package-root: core/src/main/kotlin/dev/vornmc/examplemod
