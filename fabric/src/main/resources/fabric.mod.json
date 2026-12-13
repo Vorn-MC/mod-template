@@ -17,14 +17,14 @@
   "entrypoints": {
     "main": [
       {
-        "value": "dev.vornmc.examplemod.ExampleMod",
+        "value": "dev.vornmc.examplemod.fabric.ExampleModFabric",
         "adapter": "kotlin"
       }
     ]
   },
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": "~26.1.2",
+    "minecraft": "~26.3",
     "java": ">=25",
     "fabric-api": "*",
     "fabric-language-kotlin": "*"
