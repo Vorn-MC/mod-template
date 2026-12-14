@@ -66,7 +66,7 @@ Loom 1.19 no longer runs the Mixin annotation processor by default, so the Fabri
 
 - `build.yml` runs the reusable Gradle build with Detekt, the Horizon format, Clippy and test checks, Gradle wrapper validation and the metadata lint.
 - `release.yml` publishes a GitHub release for tags that start with `v`. Set the publish inputs to also upload to Modrinth or CurseForge.
-- `dependabot.yml` updates Gradle, Cargo and GitHub Actions dependencies weekly.
+- `dependabot.yml` updates Gradle, Cargo and GitHub Actions dependencies weekly. Fabric dependencies are ignored because Dependabot cannot reach `maven.fabricmc.net`; bump the loader, API, language and Loom versions with the Minecraft version.
 
 ## Licence
 
