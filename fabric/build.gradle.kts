@@ -1,3 +1,4 @@
+import java.util.zip.ZipFile
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -52,4 +53,24 @@ tasks.jar {
     from(rootProject.file("LICENSE")) {
         rename { "${it}_${project.name}" }
     }
+}
+
+tasks.register("verifyJar") {
+    group = "verification"
+    description = "Checks that the loader jar bundles the core classes."
+    dependsOn(tasks.named("jar"))
+    doLast {
+        val jar = layout.buildDirectory.dir("libs").get().asFile
+            .listFiles { file -> file.extension == "jar" && !file.name.contains("sources") }!!
+            .single()
+        ZipFile(jar).use { zip ->
+            checkNotNull(zip.getEntry("dev/vornmc/examplemod/ExampleCore.class")) {
+                "${jar.name} is missing the core classes"
+            }
+        }
+    }
+}
+
+tasks.named("check") {
+    dependsOn("verifyJar")
 }
