@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Git tag to release
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: Vorn-MC/.github/.github/workflows/reusable-release.yml@main
+    with:
+      tag: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      java-version: "25"
+      gradle-args: ":core:test :fabric:build :neoforge:build :forge:build"
+      artifact-path: "**/build/libs/*.jar"
+      release-name: "Example Mod ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+      loaders: "fabric,neoforge,forge"
+      game-versions: "26.3"
+      # Set publish-modrinth or publish-curseforge to true and provide the
+      # matching project ID and token secret to publish a release.
