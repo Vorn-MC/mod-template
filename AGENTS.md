@@ -18,22 +18,28 @@ This file only adds repository-specific details.
 | Path | Purpose |
 | --- | --- |
 | `core/` | Shared Kotlin code and unit tests |
-| `fabric/` | Fabric entrypoint and resources |
-| `neoforge/` | NeoForge entrypoint and resources |
-| `forge/` | Forge entrypoint and resources |
+| `fabric/` | Fabric entrypoint, mixins and resources |
+| `neoforge/` | NeoForge entrypoint, mixins and resources |
+| `forge/` | Forge entrypoint, mixins and resources |
 | `horizon/` | Rust port scaffold |
 | `gradle/libs.versions.toml` | Dependency and plugin versions |
 | `.github/workflows/build.yml` | Build and metadata lint callers |
+| `.github/workflows/release.yml` | Tag-driven release caller |
 
 ## Build and check
 
 ```bash
 ./gradlew :core:test :fabric:build :neoforge:build :forge:build
-cargo test --manifest-path horizon/Cargo.toml
+cargo fmt --manifest-path horizon/Cargo.toml -- --check
+cargo clippy --locked --manifest-path horizon/Cargo.toml --all-targets -- -D warnings
+cargo test --locked --manifest-path horizon/Cargo.toml
 ```
+
+`build` runs `verifyJar` through `check`, which fails when a loader jar is missing the core classes or, on Forge and NeoForge, the shaded Kotlin stdlib.
 
 ## Rules
 
 - Keep `gradle.properties` and `gradle/libs.versions.toml` in sync with the supported Minecraft and loader versions.
 - Keep the mod ID and data namespace `examplemod` unless a migration is planned.
-- Do not commit `build/`, `run/`, `.gradle/` or IDE files.
+- Keep the mixin package in `examplemod.mixins.json` aligned with the mod package.
+- Do not commit `build/`, `run/`, `run-*/`, `.gradle/`, `.kotlin/` or IDE files.
