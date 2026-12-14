@@ -11,7 +11,7 @@ A multiloader mod template for Vorn-MC. It uses a shared Kotlin `core`, one modu
 | :--- | :--- |
 | Java | 25 |
 | Kotlin | 2.5.0 |
-| Gradle | 9.8.2 |
+| Gradle | 9.9.4 |
 | Rust | stable |
 
 ## Using this template
