@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.vornmc.examplemod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "examplemod.refmap.json",
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

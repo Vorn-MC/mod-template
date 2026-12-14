@@ -44,9 +44,11 @@ minecraft {
     runs {
         register("client") {
             workingDir.set(layout.projectDirectory.dir("run-forge"))
+            args("--mixin.config", "examplemod.mixins.json")
         }
         register("server") {
             workingDir.set(layout.projectDirectory.dir("run-forge"))
+            args("--mixin.config", "examplemod.mixins.json")
         }
     }
 }
@@ -78,6 +80,7 @@ tasks.processResources {
 
 tasks.jar {
     archiveClassifier.set("forge")
+    manifest.attributes("MixinConfigs" to "examplemod.mixins.json")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(project(":core").sourceSets["main"].output)
     from({

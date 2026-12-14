@@ -11,6 +11,12 @@ evaluationDependsOn(":core")
 
 val minecraftVersion = providers.gradleProperty("minecraft_version").get()
 
+loom {
+    mixin {
+        defaultRefmapName.set("examplemod.refmap.json")
+    }
+}
+
 base {
     archivesName.set(providers.gradleProperty("archives_base_name").get())
 }
