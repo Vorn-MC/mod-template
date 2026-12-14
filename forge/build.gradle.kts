@@ -9,6 +9,12 @@ plugins {
 
 evaluationDependsOn(":core")
 
+val minecraftVersion = providers.gradleProperty("minecraft_version").get()
+val minecraftRange = minecraftVersion.split(".").let { parts ->
+    if (parts.size == 2) "[$minecraftVersion,${parts[0]}.${parts[1].toInt() + 1})" else "[$minecraftVersion,)"
+}
+val forgeLoaderVersion = libs.versions.forge.get().substringAfter('-').substringBefore('.')
+
 base {
     archivesName.set(providers.gradleProperty("archives_base_name").get() + "-forge")
 }
@@ -54,8 +60,14 @@ kotlin {
 
 tasks.processResources {
     inputs.property("version", version)
+    inputs.property("minecraft_range", minecraftRange)
+    inputs.property("forge_loader_version", forgeLoaderVersion)
     filesMatching("META-INF/mods.toml") {
-        expand("version" to version)
+        expand(
+            "version" to version,
+            "minecraft_range" to minecraftRange,
+            "forge_loader_version" to forgeLoaderVersion
+        )
     }
 }
 

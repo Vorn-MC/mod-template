@@ -17,13 +17,13 @@ displayTest = "MATCH_VERSION"
 [[dependencies.examplemod]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[${minecraft_version},)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.examplemod]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,26.4)"
+versionRange = "${minecraft_range}"
 ordering = "NONE"
 side = "BOTH"

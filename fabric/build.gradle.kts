@@ -8,6 +8,8 @@ plugins {
 
 evaluationDependsOn(":core")
 
+val minecraftVersion = providers.gradleProperty("minecraft_version").get()
+
 base {
     archivesName.set(providers.gradleProperty("archives_base_name").get() + "-fabric")
 }
@@ -26,8 +28,15 @@ dependencies {
 
 tasks.processResources {
     inputs.property("version", version)
+    inputs.property("minecraft_version", minecraftVersion)
+    inputs.property("loader_version", libs.versions.loader.get())
     filesMatching("fabric.mod.json") {
-        expand("version" to version)
+        expand(
+            "version" to version,
+            "minecraft_version" to minecraftVersion,
+            "loader_version" to libs.versions.loader.get(),
+            "java_version" to "25"
+        )
     }
 }
 

@@ -8,6 +8,11 @@ plugins {
 
 evaluationDependsOn(":core")
 
+val minecraftVersion = providers.gradleProperty("minecraft_version").get()
+val minecraftRange = minecraftVersion.split(".").let { parts ->
+    if (parts.size == 2) "[$minecraftVersion,${parts[0]}.${parts[1].toInt() + 1})" else "[$minecraftVersion,)"
+}
+
 base {
     archivesName.set(providers.gradleProperty("archives_base_name").get() + "-neoforge")
 }
@@ -51,11 +56,13 @@ kotlin {
 
 tasks.processResources {
     inputs.property("version", version)
-    inputs.property("minecraft_version", providers.gradleProperty("minecraft_version").get())
+    inputs.property("minecraft_version", minecraftVersion)
+    inputs.property("minecraft_range", minecraftRange)
     filesMatching("META-INF/neoforge.mods.toml") {
         expand(
             "version" to version,
-            "minecraft_version" to providers.gradleProperty("minecraft_version").get()
+            "minecraft_version" to minecraftVersion,
+            "minecraft_range" to minecraftRange
         )
     }
 }
