@@ -1,4 +1,5 @@
 import java.util.zip.ZipFile
+import org.gradle.jvm.tasks.Jar
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -11,8 +12,10 @@ evaluationDependsOn(":core")
 val minecraftVersion = providers.gradleProperty("minecraft_version").get()
 
 base {
-    archivesName.set(providers.gradleProperty("archives_base_name").get() + "-fabric")
+    archivesName.set(providers.gradleProperty("archives_base_name").get())
 }
+
+version = "${providers.gradleProperty("mod_version").get()}+$minecraftVersion"
 
 repositories {
     mavenCentral()
@@ -57,11 +60,16 @@ java {
 }
 
 tasks.jar {
+    archiveClassifier.set("fabric")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(project(":core").sourceSets["main"].output)
     from(rootProject.file("LICENSE")) {
         rename { "${it}_${project.name}" }
     }
+}
+
+tasks.named<Jar>("sourcesJar") {
+    archiveClassifier.set("fabric-sources")
 }
 
 tasks.register("verifyJar") {

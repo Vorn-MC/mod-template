@@ -1,4 +1,5 @@
 import java.util.zip.ZipFile
+import org.gradle.jvm.tasks.Jar
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -14,8 +15,10 @@ val minecraftRange = minecraftVersion.split(".").let { parts ->
 }
 
 base {
-    archivesName.set(providers.gradleProperty("archives_base_name").get() + "-neoforge")
+    archivesName.set(providers.gradleProperty("archives_base_name").get())
 }
+
+version = "${providers.gradleProperty("mod_version").get()}+$minecraftVersion"
 
 neoForge {
     version = libs.versions.neoforge.get()
@@ -68,6 +71,7 @@ tasks.processResources {
 }
 
 tasks.jar {
+    archiveClassifier.set("neoforge")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(project(":core").sourceSets["main"].output)
     from({
@@ -82,6 +86,10 @@ tasks.jar {
     from(rootProject.file("LICENSE")) {
         rename { "${it}_${project.name}" }
     }
+}
+
+tasks.named<Jar>("sourcesJar") {
+    archiveClassifier.set("neoforge-sources")
 }
 
 tasks.register("verifyJar") {

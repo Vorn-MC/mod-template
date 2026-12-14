@@ -5,6 +5,10 @@ plugins {
     `java-library`
 }
 
+base {
+    archivesName.set(providers.gradleProperty("archives_base_name").get() + "-core")
+}
+
 dependencies {
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)

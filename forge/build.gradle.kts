@@ -1,4 +1,5 @@
 import java.util.zip.ZipFile
+import org.gradle.jvm.tasks.Jar
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -16,8 +17,10 @@ val minecraftRange = minecraftVersion.split(".").let { parts ->
 val forgeLoaderVersion = libs.versions.forge.get().substringAfter('-').substringBefore('.')
 
 base {
-    archivesName.set(providers.gradleProperty("archives_base_name").get() + "-forge")
+    archivesName.set(providers.gradleProperty("archives_base_name").get())
 }
+
+version = "${providers.gradleProperty("mod_version").get()}+$minecraftVersion"
 
 java {
     withSourcesJar()
@@ -72,6 +75,7 @@ tasks.processResources {
 }
 
 tasks.jar {
+    archiveClassifier.set("forge")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(project(":core").sourceSets["main"].output)
     from({
@@ -86,6 +90,10 @@ tasks.jar {
     from(rootProject.file("LICENSE")) {
         rename { "${it}_${project.name}" }
     }
+}
+
+tasks.named<Jar>("sourcesJar") {
+    archiveClassifier.set("forge-sources")
 }
 
 tasks.register("verifyJar") {
