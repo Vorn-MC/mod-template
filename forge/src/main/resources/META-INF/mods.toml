@@ -8,6 +8,7 @@ modId = "examplemod"
 version = "${version}"
 displayName = "Example Mod"
 authors = "VornMC"
+logoFile = "assets/examplemod/icon.png"
 description = '''
 A Vorn-MC multiloader mod template.
 '''
