@@ -1,5 +1,9 @@
 pub const MOD_ID: &str = "examplemod";
 
+pub fn init() {
+    log::info!("{MOD_ID} initialised");
+}
+
 pub fn greeting() -> String {
     format!("Hello from {MOD_ID}")
 }
