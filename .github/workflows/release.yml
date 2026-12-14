@@ -25,4 +25,6 @@ jobs:
       loaders: "fabric,neoforge,forge"
       game-versions: "26.3"
       # Set publish-modrinth or publish-curseforge to true and provide the
-      # matching project ID and token secret to publish a release.
+      # matching project ID and token secret to publish a release. When you
+      # do, narrow artifact-path to the loader jars so *-sources.jar and
+      # examplemod-core-*.jar are not uploaded.
