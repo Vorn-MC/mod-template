@@ -10,4 +10,4 @@ description = "Example Mod for Horizon (Minecraft 26.3, Rust)"
 path = "src/lib.rs"
 
 [dependencies]
-log = "=0.4.34"
+log = "=0.4.35"
