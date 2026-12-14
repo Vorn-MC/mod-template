@@ -1,6 +1,13 @@
 .gradle/
+.kotlin/
 build/
 run/
+run-*/
+.openhands/
 .idea/
+.vscode/
 *.iml
 out/
+*.log
+*.hprof
+.DS_Store
