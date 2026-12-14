@@ -11,7 +11,7 @@ evaluationDependsOn(":core")
 
 val minecraftVersion = providers.gradleProperty("minecraft_version").get()
 val minecraftRange = minecraftVersion.split(".").let { parts ->
-    if (parts.size == 2) "[$minecraftVersion,${parts[0]}.${parts[1].toInt() + 1})" else "[$minecraftVersion,)"
+    if (parts.size >= 2) "[$minecraftVersion,${parts[0]}.${parts[1].toInt() + 1})" else "[$minecraftVersion,)"
 }
 
 base {
