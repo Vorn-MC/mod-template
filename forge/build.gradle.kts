@@ -42,6 +42,9 @@ repositories {
 
 minecraft {
     runs {
+        register("client") {
+            workingDir.set(layout.projectDirectory.dir("run-forge"))
+        }
         register("server") {
             workingDir.set(layout.projectDirectory.dir("run-forge"))
         }
