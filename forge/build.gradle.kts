@@ -5,6 +5,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     java
     alias(libs.plugins.kotlin)
+    alias(libs.plugins.detekt)
     alias(libs.plugins.forgegradle)
 }
 

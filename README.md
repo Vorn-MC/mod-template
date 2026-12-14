@@ -12,6 +12,7 @@ A multiloader mod template for Vorn-MC. It uses a shared Kotlin `core`, one modu
 | Java | 25 |
 | Kotlin | 2.5.0 |
 | Gradle | 9.9.4 |
+| Detekt | 2.0.0-alpha.8 |
 | Rust | stable |
 
 ## Using this template
@@ -43,13 +44,13 @@ A multiloader mod template for Vorn-MC. It uses a shared Kotlin `core`, one modu
 ## Build
 
 ```bash
-./gradlew :core:test :fabric:build :neoforge:build :forge:build
+./gradlew :core:check :fabric:build :neoforge:build :forge:build
 cargo test --manifest-path horizon/Cargo.toml
 ```
 
 All modules request a Java 25 toolchain, and the foojay resolver downloads it when the machine has no JDK 25.
 
-Each loader runs `verifyJar` as part of `check`. It fails when the shipped jar is missing the core classes or, on Forge and NeoForge, the shaded Kotlin standard library.
+`check` runs Detekt and `verifyJar`. Detekt reports style and correctness issues in every Kotlin module. `verifyJar` fails when the shipped jar is missing the core classes or, on Forge and NeoForge, the shaded Kotlin standard library.
 
 The jars are written to each module's `build/libs/` directory as `examplemod-<version>+<minecraft>-<loader>.jar`, with a matching `-sources` jar. The core jar is `examplemod-core-<version>.jar`.
 
@@ -59,7 +60,7 @@ Every loader ships an `examplemod.mixins.json` with an empty mixin list. Fabric 
 
 ## Continuous integration
 
-- `build.yml` runs the reusable Gradle build, the Horizon format, Clippy and test checks, Gradle wrapper validation and the metadata lint.
+- `build.yml` runs the reusable Gradle build with Detekt, the Horizon format, Clippy and test checks, Gradle wrapper validation and the metadata lint.
 - `release.yml` publishes a GitHub release for tags that start with `v`. Set the publish inputs to also upload to Modrinth or CurseForge.
 - `dependabot.yml` updates Gradle, Cargo and GitHub Actions dependencies weekly.
 

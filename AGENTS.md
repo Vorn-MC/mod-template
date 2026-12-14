@@ -29,13 +29,13 @@ This file only adds repository-specific details.
 ## Build and check
 
 ```bash
-./gradlew :core:test :fabric:build :neoforge:build :forge:build
+./gradlew :core:check :fabric:build :neoforge:build :forge:build
 cargo fmt --manifest-path horizon/Cargo.toml -- --check
 cargo clippy --locked --manifest-path horizon/Cargo.toml --all-targets -- -D warnings
 cargo test --locked --manifest-path horizon/Cargo.toml
 ```
 
-`build` runs `verifyJar` through `check`, which fails when a loader jar is missing the core classes or, on Forge and NeoForge, the shaded Kotlin stdlib.
+`check` runs Detekt and `verifyJar`. `verifyJar` fails when a loader jar is missing the core classes or, on Forge and NeoForge, the shaded Kotlin stdlib.
 
 ## Rules
 

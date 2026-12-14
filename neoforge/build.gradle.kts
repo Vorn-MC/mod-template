@@ -5,6 +5,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.moddev)
     alias(libs.plugins.kotlin)
+    alias(libs.plugins.detekt)
 }
 
 evaluationDependsOn(":core")

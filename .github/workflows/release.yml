@@ -19,7 +19,7 @@ jobs:
     with:
       tag: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
       java-version: "25"
-      gradle-args: ":core:test :fabric:build :neoforge:build :forge:build"
+      gradle-args: ":core:check :fabric:build :neoforge:build :forge:build"
       artifact-path: "**/build/libs/*.jar"
       release-name: "Example Mod ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
       loaders: "fabric,neoforge,forge"
