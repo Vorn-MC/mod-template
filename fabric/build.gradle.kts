@@ -43,10 +43,6 @@ tasks.processResources {
     }
 }
 
-tasks.withType<JavaCompile>().configureEach {
-    options.release = 25
-}
-
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_25
@@ -55,8 +51,9 @@ kotlin {
 
 java {
     withSourcesJar()
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 tasks.jar {

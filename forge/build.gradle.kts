@@ -25,7 +25,6 @@ version = "${providers.gradleProperty("mod_version").get()}+$minecraftVersion"
 java {
     withSourcesJar()
     toolchain {
-        vendor = JvmVendorSpec.ADOPTIUM
         languageVersion = JavaLanguageVersion.of(25)
     }
 }
