@@ -58,6 +58,10 @@ The jars are written to each module's `build/libs/` directory as `examplemod-<ve
 
 Every loader ships an `examplemod.mixins.json` with an empty mixin list. Fabric registers it in `fabric.mod.json`, NeoForge in `neoforge.mods.toml`, and Forge through the `MixinConfigs` manifest attribute. Add a mixin class to `dev.vornmc.examplemod.mixin` and list it in the matching config.
 
+The configs use `compatibilityLevel = JAVA_21`, which is the highest level Mixin 0.8.7 knows on Forge. Compile mixin classes for Java 21, or raise the level to `JAVA_25` after checking the Mixin version bundled by each loader. Fabric and NeoForge ship `sponge-mixin 0.17.5`, which supports `JAVA_25`; Forge 26.3 ships `org.spongepowered:mixin:0.8.7`.
+
+Loom 1.19 no longer runs the Mixin annotation processor by default, so the Fabric module does not configure `loom.mixin`. Add `useLegacyMixinAp = true` and a `defaultRefmapName` if you need a generated refmap for Java mixins.
+
 ## Continuous integration
 
 - `build.yml` runs the reusable Gradle build with Detekt, the Horizon format, Clippy and test checks, Gradle wrapper validation and the metadata lint.
