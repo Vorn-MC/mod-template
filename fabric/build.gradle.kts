@@ -5,6 +5,8 @@ plugins {
     alias(libs.plugins.kotlin)
 }
 
+evaluationDependsOn(":core")
+
 base {
     archivesName.set(providers.gradleProperty("archives_base_name").get() + "-fabric")
 }
@@ -45,6 +47,8 @@ java {
 }
 
 tasks.jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(project(":core").sourceSets["main"].output)
     from(rootProject.file("LICENSE")) {
         rename { "${it}_${project.name}" }
     }

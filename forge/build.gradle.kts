@@ -6,6 +6,8 @@ plugins {
     alias(libs.plugins.forgegradle)
 }
 
+evaluationDependsOn(":core")
+
 base {
     archivesName.set(providers.gradleProperty("archives_base_name").get() + "-forge")
 }
@@ -57,6 +59,8 @@ tasks.processResources {
 }
 
 tasks.jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(project(":core").sourceSets["main"].output)
     from(rootProject.file("LICENSE")) {
         rename { "${it}_${project.name}" }
     }
