@@ -78,22 +78,21 @@ tasks.processResources {
     }
 }
 
+val moduleName = project.name
+val shadedKotlin = configurations.runtimeClasspath.get()
+    .filter { it.name.endsWith(".jar") && it.name.contains("kotlin-stdlib") }
+
 tasks.jar {
     archiveClassifier.set("forge")
     manifest.attributes("MixinConfigs" to "examplemod.mixins.json")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(project(":core").sourceSets["main"].output)
-    from({
-        configurations.runtimeClasspath.get()
-            .filter { it.name.endsWith(".jar") }
-            .filter { it.name.contains("kotlin-stdlib") }
-            .map { zipTree(it) }
-    }) {
+    from(shadedKotlin.map { zipTree(it) }) {
         exclude("META-INF/MANIFEST.MF", "META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
         exclude("module-info.class", "META-INF/versions/**")
     }
     from(rootProject.file("LICENSE")) {
-        rename { "${it}_${project.name}" }
+        rename { "${it}_$moduleName" }
     }
 }
 

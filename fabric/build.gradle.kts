@@ -62,12 +62,14 @@ java {
     }
 }
 
+val moduleName = project.name
+
 tasks.jar {
     archiveClassifier.set("fabric")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(project(":core").sourceSets["main"].output)
     from(rootProject.file("LICENSE")) {
-        rename { "${it}_${project.name}" }
+        rename { "${it}_$moduleName" }
     }
 }
 
