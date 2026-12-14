@@ -9,6 +9,13 @@ updates:
       gradle:
         patterns:
           - "*"
+    # Dependabot's egress proxy blocks maven.fabricmc.net, so update the
+    # Fabric loader, API, language and Loom versions by hand.
+    ignore:
+      - dependency-name: "net.fabricmc:fabric-loader"
+      - dependency-name: "net.fabricmc.fabric-api:fabric-api"
+      - dependency-name: "net.fabricmc:fabric-language-kotlin"
+      - dependency-name: "net.fabricmc.fabric-loom*"
   - package-ecosystem: cargo
     directory: "/horizon"
     schedule:
