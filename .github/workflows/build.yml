@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   gradle:
     uses: Vorn-MC/.github/.github/workflows/reusable-build-multiloader.yml@main
@@ -23,11 +27,30 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Cache Rust
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: horizon
+      - name: Check formatting
+        run: cargo fmt --manifest-path horizon/Cargo.toml -- --check
+      - name: Run Clippy
+        run: cargo clippy --locked --manifest-path horizon/Cargo.toml --all-targets -- -D warnings
       - name: Test Horizon scaffold
-        run: cargo test --manifest-path horizon/Cargo.toml
+        run: cargo test --locked --manifest-path horizon/Cargo.toml
+
+  wrapper:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v5
 
   lint:
     uses: Vorn-MC/.github/.github/workflows/reusable-metadata-lint.yml@main
