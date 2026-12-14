@@ -2,26 +2,36 @@
 
 [![Loaders](https://img.shields.io/badge/Loaders-Fabric%20%2B%20Forge%20%2B%20NeoForge%20%2B%20Horizon-orange.svg?style=for-the-badge)](#version-support)
 [![Minecraft](https://img.shields.io/badge/Minecraft-26.3-3C8527.svg?style=for-the-badge)](#version-support)
+[![Build](https://github.com/Vorn-MC/mod-template/actions/workflows/build.yml/badge.svg)](https://github.com/Vorn-MC/mod-template/actions/workflows/build.yml)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
-A multiloader mod template for Vorn-MC. It uses a shared Kotlin `core`, one module per loader, a Gradle version catalog and the organisation's reusable CI workflows.
+A multiloader mod template for Vorn-MC. It uses a shared Kotlin `core`, one module per loader, a Gradle version catalog, mixin scaffolding, default assets and the organisation's reusable CI workflows.
+
+| Tool | Version |
+| :--- | :--- |
+| Java | 25 |
+| Kotlin | 2.5.0 |
+| Gradle | 9.8.2 |
+| Rust | stable |
 
 ## Using this template
 
 1. Create a repository from this template.
 2. Replace `examplemod` with the mod ID and `dev.vornmc.examplemod` with `dev.vornmc.<modid>`.
 3. Rename `Example Mod` and update the loader metadata files, `README.md`, `AGENTS.md` and `CHANGELOG.md`.
-4. Update `gradle.properties` and `gradle/libs.versions.toml`.
-5. Add the mod to `Vorn-MC/.github` and `Vorn-MC/wikis`.
+4. Update `settings.gradle.kts` (`rootProject.name`), `gradle.properties` and `gradle/libs.versions.toml`.
+5. Replace `assets/examplemod/icon.png` and `assets/examplemod/lang/en_us.json`.
+6. Rename the mixin package in each `examplemod.mixins.json` and list new mixin classes there.
+7. Add the mod to `Vorn-MC/.github` and `Vorn-MC/wikis`.
 
 ## Modules
 
 | Path | Purpose |
 | --- | --- |
 | `core/` | Loader-agnostic Kotlin code and unit tests |
-| `fabric/` | Fabric entrypoint and resources |
-| `neoforge/` | NeoForge entrypoint and resources |
-| `forge/` | Forge entrypoint and resources |
+| `fabric/` | Fabric entrypoint, mixins and resources |
+| `neoforge/` | NeoForge entrypoint, mixins and resources |
+| `forge/` | Forge entrypoint, mixins and resources |
 | `horizon/` | Rust port scaffold |
 
 ## Version Support
@@ -37,7 +47,21 @@ A multiloader mod template for Vorn-MC. It uses a shared Kotlin `core`, one modu
 cargo test --manifest-path horizon/Cargo.toml
 ```
 
-The loader jars are written to each module's `build/libs/` directory.
+All modules request a Java 25 toolchain, and the foojay resolver downloads it when the machine has no JDK 25.
+
+Each loader runs `verifyJar` as part of `check`. It fails when the shipped jar is missing the core classes or, on Forge and NeoForge, the shaded Kotlin standard library.
+
+The jars are written to each module's `build/libs/` directory as `examplemod-<version>+<minecraft>-<loader>.jar`, with a matching `-sources` jar. The core jar is `examplemod-core-<version>.jar`.
+
+## Mixins
+
+Every loader ships an `examplemod.mixins.json` with an empty mixin list. Fabric registers it in `fabric.mod.json`, NeoForge in `neoforge.mods.toml`, and Forge through the `MixinConfigs` manifest attribute. Add a mixin class to `dev.vornmc.examplemod.mixin` and list it in the matching config.
+
+## Continuous integration
+
+- `build.yml` runs the reusable Gradle build, the Horizon format, Clippy and test checks, Gradle wrapper validation and the metadata lint.
+- `release.yml` publishes a GitHub release for tags that start with `v`. Set the publish inputs to also upload to Modrinth or CurseForge.
+- `dependabot.yml` updates Gradle, Cargo and GitHub Actions dependencies weekly.
 
 ## Licence
 
